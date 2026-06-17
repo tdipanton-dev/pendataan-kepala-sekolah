@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Pendataan Kepala Sekolah</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4@5.0.15/bootstrap-4.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.17.2/dist/sweetalert2.min.js"></script>
+
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --primary: #0d6efd;
+      --primary-dark: #0b5ed7;
+      --accent: #ffc107;
+      --header-bg: linear-gradient(135deg, #0b5ed7 0%, #0d6efd 50%, #0099ff 100%);
+      --card-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      --card-radius: 16px;
+      --input-radius: 10px;
+      --transition: 0.25s ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: #f0f4f8;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 0 0 2rem 0;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    .form-header {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .form-header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -10%;
+      width: 120%;
+      height: 80px;
+      background: #f0f4f8;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .form-header .logo-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .form-header h1 {
+      font-weight: 800;
+      font-size: clamp(1.25rem, 4vw, 2rem);
+      letter-spacing: -0.5px;
+      margin-bottom: 0.4rem;
+    }
+    .form-header .subtitle {
+      font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+      opacity: 0.9;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .form-header .deadline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(4px);
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* ===== CONTAINER ===== */
+    .form-container {
+      max-width: 820px;
+      margin: -20px auto 0;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== CARD ===== */
+    .form-card {
+      background: #fff;
+      border: none;
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      padding: 2rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .form-card { padding: 2.5rem 2.5rem; }
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title i { font-size: 1.3rem; }
+
+    /* ===== FORM CONTROLS ===== */
+    .form-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #2c3e50;
+      margin-bottom: 0.25rem;
+    }
+    .form-label .required {
+      color: #dc3545;
+      margin-left: 2px;
+    }
+
+    .form-control, .form-select {
+      border-radius: var(--input-radius);
+      border: 2px solid #e2e8f0;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(13,110,253,0.15);
+    }
+    .form-control.is-invalid, .form-select.is-invalid {
+      border-color: #dc3545;
+      box-shadow: none;
+    }
+
+    /* Radio & Checkbox styling */
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      padding-top: 0.35rem;
+    }
+    .radio-group .form-check, .checkbox-group .form-check {
+      min-height: auto;
+      margin-bottom: 0;
+    }
+    .form-check-input {
+      cursor: pointer;
+      border: 2px solid #cbd5e1;
+    }
+    .form-check-input:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .form-check-label {
+      cursor: pointer;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    /* ===== FILE UPLOAD ===== */
+    .file-upload-wrapper {
+      border: 2px dashed #d1d9e6;
+      border-radius: var(--input-radius);
+      padding: 1rem 1.25rem;
+      background: #fafbfc;
+      transition: border-color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+    .file-upload-wrapper:hover,
+    .file-upload-wrapper.has-file {
+      border-color: var(--primary);
+      background: #f0f6ff;
+    }
+    .file-upload-wrapper .upload-placeholder {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+    .file-upload-wrapper .upload-placeholder i {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+    .file-upload-wrapper input[type="file"] {
+      display: none;
+    }
+    .file-info {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+    }
+    .file-info.show { display: flex; }
+    .file-info .file-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #0b5ed7;
+      font-weight: 500;
+    }
+    .file-info .file-size {
+      color: #64748b;
+      white-space: nowrap;
+    }
+    .file-info .btn-remove-file {
+      background: none;
+      border: none;
+      color: #ef4444;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0 0.25rem;
+      line-height: 1;
+    }
+    .file-status-icon {
+      font-size: 0.8rem;
+      margin-left: 0.35rem;
+    }
+
+    /* ===== SUBMIT SECTION ===== */
+    .submit-section {
+      text-align: center;
+      padding-top: 0.5rem;
+    }
+    .submit-section .form-check {
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .btn-submit {
+      background: var(--header-bg);
+      border: none;
+      border-radius: 50px;
+      padding: 0.8rem 3rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 15px rgba(13,110,253,0.35);
+      min-width: 240px;
+    }
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(13,110,253,0.45);
+    }
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* ===== SPINNER OVERLAY ===== */
+    .spinner-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .spinner-overlay.active { display: flex; }
+    .spinner-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      max-width: 360px;
+    }
+    .spinner-box .spinner-grow {
+      width: 3rem;
+      height: 3rem;
+      color: var(--primary);
+    }
+    .spinner-box p {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .spinner-box small {
+      color: #64748b;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 576px) {
+      .form-card { padding: 1.25rem; }
+      .radio-group { gap: 0.4rem 1rem; }
+      .btn-submit { width: 100%; min-width: unset; }
+      .file-upload-wrapper { padding: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="form-header">
+    <div class="logo-icon">🏫</div>
+    <h1>Formulir Pendataan Kepala Sekolah</h1>
+    <p class="subtitle">
+      Dinas Pendidikan dan Kebudayaan Kabupaten Aceh Timur — Tahun 2026
+    </p>
+    <span class="deadline-badge">
+      <i class="bi bi-clock-fill"></i> Batas pengisian: <strong>31 Juli 2026</strong>
+    </span>
+  </header>
+
+  <!-- ============ FORM CONTAINER ============ -->
+  <div class="form-container">
+
+    <form id="pendataanForm" novalidate>
+
+      <!-- ===== A. DATA DIRI ===== -->
+      <div class="form-card">
+        <h5 class="section-title">
+          <i class="bi bi-person-badge"></i> Data Diri Kepala Sekolah
+        </h5>
+
+        <div class="row g-3">
+          <!-- Nama Lengkap -->
+          <div class="col-12">
+            <label for="namaLengkap" class="form-label">Nama Lengkap <span class="required">*</span></label>
+            <input type="text" class="form-control" id="namaLengkap" name="namaLengkap"
+                   placeholder="Sesuai dengan SK" required autocomplete="name" />
+            <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+          </div>
+
+          <!-- NIP -->
+          <div class="col-md-6">
+            <label for="nip" class="form-label">NIP <span class="required">*</span></label>
+            <input type="text" class="form-control" id="nip" name="nip"
+                   placeholder="196xxxxxxxxxxxxxx" required inputmode="numeric"
+                   oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+            <div class="invalid-feedback">NIP wajib diisi (hanya angka).</div>
+          </div>
+
+          <!-- Pangkat / Golongan -->
+          <div class="col-md-6">
+            <label for="pangkat" class="form-label">Pangkat / Gol. Ruang Terakhir <span class="required">*</span></label>
+            <select class="form-select" id="pangkat" name="pangkat" required>
+              <option value="">— Pilih —</option>
+              <option value="III/b">III/b</option>
+              <option value="III/c">III/c</option>
+              <option value="III/d">III/d</option>
+              <option value="IV/a">IV/a</option>
+              <option value="IV/b">IV/b</option>
+              <option value="IV/c">IV/c</option>
+            </select>
+            <div class="invalid-feedback">Pilih pangkat/golongan.</div>
+          </div>
+
+          <!-- No Telepon -->
+          <div class="col-md-6">
+            <label for="noTelepon" class="form-label">Nomor Telepon / HP <span class="required">*</span></label>
+            <input type="text" class="form-control" id="noTelepon" name="noTelepon"
+                   placeholder="08xxxxxxxxxx" required inputmode="tel"
+                   oninput="this.value=this.value.replace(/[^0-9+]/g,'')" />
+            <div class="invalid-feedback">Nomor telepon wajib diisi.</div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <label for="email" class="form-label">Alamat Email Aktif <span class="required">*</span></label>
+            <input type="email" class="form-control" id="email" name="email"
+                   placeholder="contoh@email.com" required />
+            <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+          </div>
+
+          <!-- Jenis Kelamin -->
+          <div class="col-md-6">
+            <label class="form-label">Jenis Kelamin <span class="required">*</span></label>
+            <div class="radio-group">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jenisKelamin" id="jkL" value="Laki-laki" required />
+                <label class="form-check-label" for="jkL">Laki-laki</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jenisKelamin" id="jkP" value="Perempuan" />
+                <label class="form-check-label" for="jkP">Perempuan</label>
+              </div>
+            </div>
+            <div class="invalid-feedback" style="display:none;">Pilih jenis kelamin.</div>
+          </div>
+
+          <!-- Jenjang Sekolah -->
+          <div class="col-md-6">
+            <label class="form-label">Jenjang Sekolah <span class="required">*</span></label>
+            <div class="radio-group">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jenjang" id="jenjangTK" value="TK" required />
+                <label class="form-check-label" for="jenjangTK">TK</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jenjang" id="jenjangSD" value="SD" />
+                <label class="form-check-label" for="jenjangSD">SD</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jenjang" id="jenjangSMP" value="SMP" />
+                <label class="form-check-label" for="jenjangSMP">SMP</label>
+              </div>
+            </div>
+            <div class="invalid-feedback" style="display:none;">Pilih jenjang sekolah.</div>
+          </div>
+
+          <!-- Jenis Jabatan -->
+          <div class="col-12">
+            <label class="form-label">Jenis Jabatan <span class="required">*</span></label>
+            <div class="radio-group">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jenisJabatan" id="jabDef" value="Defenitif" required />
+                <label class="form-check-label" for="jabDef">Defenitif</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="jenisJabatan" id="jabPlt" value="Plt" />
+                <label class="form-check-label" for="jabPlt">Plt. (Pelaksana Tugas)</label>
+              </div>
+            </div>
+            <div class="invalid-feedback" style="display:none;">Pilih jenis jabatan.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== B. DATA SEKOLAH ===== -->
+      <div class="form-card">
+        <h5 class="section-title">
+          <i class="bi bi-building"></i> Data Sekolah
+        </h5>
+
+        <div class="row g-3">
+          <!-- Nama Sekolah -->
+          <div class="col-md-6">
+            <label for="namaSekolah" class="form-label">Nama Sekolah <span class="required">*</span></label>
+            <input type="text" class="form-control" id="namaSekolah" name="namaSekolah"
+                   placeholder="SDN ..." required />
+            <div class="invalid-feedback">Nama sekolah wajib diisi.</div>
+          </div>
+
+          <!-- NPSN -->
+          <div class="col-md-6">
+            <label for="npsn" class="form-label">NPSN <span class="required">*</span></label>
+            <input type="text" class="form-control" id="npsn" name="npsn"
+                   placeholder="10xxxxxx" required inputmode="numeric"
+                   oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+            <div class="invalid-feedback">NPSN wajib diisi (hanya angka).</div>
+          </div>
+
+          <!-- Kecamatan -->
+          <div class="col-md-6">
+            <label for="kecamatan" class="form-label">Kecamatan <span class="required">*</span></label>
+            <select class="form-select" id="kecamatan" name="kecamatan" required>
+              <option value="">— Pilih Kecamatan —</option>
+              <option value="Banda Alam">Banda Alam</option>
+              <option value="Birem Bayeun">Birem Bayeun</option>
+              <option value="Darul Aman">Darul Aman</option>
+              <option value="Darul Falah">Darul Falah</option>
+              <option value="Darul Ihsan">Darul Ihsan</option>
+              <option value="Idi Rayeuk">Idi Rayeuk</option>
+              <option value="Idi Timur">Idi Timur</option>
+              <option value="Idi Tunong">Idi Tunong</option>
+              <option value="Indra Makmur">Indra Makmur</option>
+              <option value="Julok">Julok</option>
+              <option value="Madat">Madat</option>
+              <option value="Nurussalam">Nurussalam</option>
+              <option value="Pante Beudari">Pante Beudari</option>
+              <option value="Peudawa">Peudawa</option>
+              <option value="Peureulak">Peureulak</option>
+              <option value="Peureulak Barat">Peureulak Barat</option>
+              <option value="Peureulak Timur">Peureulak Timur</option>
+              <option value="Rantau Selamat">Rantau Selamat</option>
+              <option value="Ranto Peureulak">Ranto Peureulak</option>
+              <option value="Serbajadi">Serbajadi</option>
+              <option value="Simpang Jernih">Simpang Jernih</option>
+              <option value="Simpang Ulim">Simpang Ulim</option>
+              <option value="Sungai Raya">Sungai Raya</option>
+            </select>
+            <div class="invalid-feedback">Pilih kecamatan.</div>
+          </div>
+
+          <!-- Masa Jabatan Periode -->
+          <div class="col-md-6">
+            <label class="form-label">Masa Jabatan Periode <span class="required">*</span></label>
+            <div class="radio-group">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="masaJabatan" id="periode1" value="Periode 1: Th 1-4" required />
+                <label class="form-check-label" for="periode1">Periode 1: Th 1-4</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="masaJabatan" id="periode2" value="Periode 2: Th 5-8" />
+                <label class="form-check-label" for="periode2">Periode 2: Th 5-8</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="masaJabatan" id="periode3" value="Periode 3: Th 8-12" />
+                <label class="form-check-label" for="periode3">Periode 3: Th 8-12</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="masaJabatan" id="periode4" value="Periode 4: Th 13-16" />
+                <label class="form-check-label" for="periode4">Periode 4: Th 13-16</label>
+              </div>
+            </div>
+            <div class="invalid-feedback" style="display:none;">Pilih masa jabatan periode.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== C. DATA SK ===== -->
+      <div class="form-card">
+        <h5 class="section-title">
+          <i class="bi bi-file-earmark-text"></i> Data Surat Keputusan (SK)
+        </h5>
+
+        <div class="row g-3">
+          <!-- Nomor SK -->
+          <div class="col-md-6">
+            <label for="nomorSk" class="form-label">Nomor SK Kepala Sekolah <span class="required">*</span></label>
+            <input type="text" class="form-control" id="nomorSk" name="nomorSk"
+                   placeholder="Contoh: 800/XXX/2026" required />
+            <div class="invalid-feedback">Nomor SK wajib diisi.</div>
+          </div>
+
+          <!-- Tanggal SK -->
+          <div class="col-md-6">
+            <label for="tglSk" class="form-label">Tanggal Ditetapkan SK <span class="required">*</span></label>
+            <input type="date" class="form-control" id="tglSk" name="tglSk" required />
+            <div class="invalid-feedback">Pilih tanggal SK.</div>
+          </div>
+
+          <!-- Tanggal TMT -->
+          <div class="col-md-6">
+            <label for="tglTmt" class="form-label">Tanggal Mulai TMT <span class="required">*</span></label>
+            <input type="date" class="form-control" id="tglTmt" name="tglTmt" required />
+            <div class="invalid-feedback">Pilih tanggal TMT.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== D. DOKUMEN (FILE UPLOAD) ===== -->
+      <div class="form-card">
+        <h5 class="section-title">
+          <i class="bi bi-upload"></i> Unggah Dokumen Pendukung
+        </h5>
+        <p class="text-muted small mb-3">
+          <i class="bi bi-info-circle"></i> Unggah file dalam format <strong>PDF / JPG / PNG</strong> (maks. 2 MB per file).
+          File akan dikonversi secara otomatis. Centang upload alternatif jika file tidak tersedia.
+        </p>
+
+        <div class="row g-3" id="uploadFields">
+          <!-- 1. SK Pengangkatan Pertama -->
+          <div class="col-md-6">
+            <label class="form-label">Scan SK Pengangkatan Pertama</label>
+            <div class="file-upload-wrapper" onclick="document.getElementById('fileSkPertama').click()">
+              <input type="file" id="fileSkPertama" accept=".pdf,.jpg,.jpeg,.png"
+                     data-target="base64SkPertama" data-name="fileSkPertamaNama" />
+              <div class="upload-placeholder" id="placeholderSkPertama">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Klik untuk pilih file</span>
+              </div>
+              <div class="file-info" id="fileInfoSkPertama">
+                <i class="bi bi-file-earmark-check text-primary"></i>
+                <span class="file-name" id="fileNameSkPertama"></span>
+                <span class="file-size" id="fileSizeSkPertama"></span>
+                <button type="button" class="btn-remove-file" onclick="event.stopPropagation(); removeFile('fileSkPertama')">&times;</button>
+              </div>
+            </div>
+            <input type="hidden" id="base64SkPertama" name="base64SkPertama" />
+            <input type="hidden" id="fileSkPertamaNama" name="fileSkPertamaNama" />
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <!-- 2. SK Mutasi -->
+          <div class="col-md-6">
+            <label class="form-label">Scan SK Mutasi</label>
+            <div class="file-upload-wrapper" onclick="document.getElementById('fileSkMutasi').click()">
+              <input type="file" id="fileSkMutasi" accept=".pdf,.jpg,.jpeg,.png"
+                     data-target="base64SkMutasi" data-name="fileSkMutasiNama" />
+              <div class="upload-placeholder" id="placeholderSkMutasi">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Klik untuk pilih file</span>
+              </div>
+              <div class="file-info" id="fileInfoSkMutasi">
+                <i class="bi bi-file-earmark-check text-primary"></i>
+                <span class="file-name" id="fileNameSkMutasi"></span>
+                <span class="file-size" id="fileSizeSkMutasi"></span>
+                <button type="button" class="btn-remove-file" onclick="event.stopPropagation(); removeFile('fileSkMutasi')">&times;</button>
+              </div>
+            </div>
+            <input type="hidden" id="base64SkMutasi" name="base64SkMutasi" />
+            <input type="hidden" id="fileSkMutasiNama" name="fileSkMutasiNama" />
+          </div>
+
+          <!-- 3. SK Kepala Sekolah Terakhir -->
+          <div class="col-md-6">
+            <label class="form-label">Scan SK Kepala Sekolah Terakhir <span class="text-danger">*</span></label>
+            <div class="file-upload-wrapper" onclick="document.getElementById('fileSkTerakhir').click()">
+              <input type="file" id="fileSkTerakhir" accept=".pdf,.jpg,.jpeg,.png" required
+                     data-target="base64SkTerakhir" data-name="fileSkTerakhirNama" />
+              <div class="upload-placeholder" id="placeholderSkTerakhir">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Klik untuk pilih file</span>
+              </div>
+              <div class="file-info" id="fileInfoSkTerakhir">
+                <i class="bi bi-file-earmark-check text-primary"></i>
+                <span class="file-name" id="fileNameSkTerakhir"></span>
+                <span class="file-size" id="fileSizeSkTerakhir"></span>
+                <button type="button" class="btn-remove-file" onclick="event.stopPropagation(); removeFile('fileSkTerakhir')">&times;</button>
+              </div>
+            </div>
+            <input type="hidden" id="base64SkTerakhir" name="base64SkTerakhir" />
+            <input type="hidden" id="fileSkTerakhirNama" name="fileSkTerakhirNama" />
+          </div>
+
+          <!-- 4. SK Pengangkatan Pertama Plt -->
+          <div class="col-md-6">
+            <label class="form-label">Scan SK Pengangkatan Pertama Plt</label>
+            <div class="file-upload-wrapper" onclick="document.getElementById('fileSkPltPertama').click()">
+              <input type="file" id="fileSkPltPertama" accept=".pdf,.jpg,.jpeg,.png"
+                     data-target="base64SkPltPertama" data-name="fileSkPltPertamaNama" />
+              <div class="upload-placeholder" id="placeholderSkPltPertama">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Klik untuk pilih file</span>
+              </div>
+              <div class="file-info" id="fileInfoSkPltPertama">
+                <i class="bi bi-file-earmark-check text-primary"></i>
+                <span class="file-name" id="fileNameSkPltPertama"></span>
+                <span class="file-size" id="fileSizeSkPltPertama"></span>
+                <button type="button" class="btn-remove-file" onclick="event.stopPropagation(); removeFile('fileSkPltPertama')">&times;</button>
+              </div>
+            </div>
+            <input type="hidden" id="base64SkPltPertama" name="base64SkPltPertama" />
+            <input type="hidden" id="fileSkPltPertamaNama" name="fileSkPltPertamaNama" />
+          </div>
+
+          <!-- 5. SK Terakhir Plt -->
+          <div class="col-md-6">
+            <label class="form-label">Scan SK Terakhir Plt</label>
+            <div class="file-upload-wrapper" onclick="document.getElementById('fileSkTerakhirPlt').click()">
+              <input type="file" id="fileSkTerakhirPlt" accept=".pdf,.jpg,.jpeg,.png"
+                     data-target="base64SkTerakhirPlt" data-name="fileSkTerakhirPltNama" />
+              <div class="upload-placeholder" id="placeholderSkTerakhirPlt">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Klik untuk pilih file</span>
+              </div>
+              <div class="file-info" id="fileInfoSkTerakhirPlt">
+                <i class="bi bi-file-earmark-check text-primary"></i>
+                <span class="file-name" id="fileNameSkTerakhirPlt"></span>
+                <span class="file-size" id="fileSizeSkTerakhirPlt"></span>
+                <button type="button" class="btn-remove-file" onclick="event.stopPropagation(); removeFile('fileSkTerakhirPlt')">&times;</button>
+              </div>
+            </div>
+            <input type="hidden" id="base64SkTerakhirPlt" name="base64SkTerakhirPlt" />
+            <input type="hidden" id="fileSkTerakhirPltNama" name="fileSkTerakhirPltNama" />
+          </div>
+
+          <!-- 6. Sertifikat Calon Kepala Sekolah -->
+          <div class="col-md-6">
+            <label class="form-label">Scan Sertifikat Calon Kepala Sekolah</label>
+            <div class="file-upload-wrapper" onclick="document.getElementById('fileSertifikat').click()">
+              <input type="file" id="fileSertifikat" accept=".pdf,.jpg,.jpeg,.png"
+                     data-target="base64Sertifikat" data-name="fileSertifikatNama" />
+              <div class="upload-placeholder" id="placeholderSertifikat">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Klik untuk pilih file</span>
+              </div>
+              <div class="file-info" id="fileInfoSertifikat">
+                <i class="bi bi-file-earmark-check text-primary"></i>
+                <span class="file-name" id="fileNameSertifikat"></span>
+                <span class="file-size" id="fileSizeSertifikat"></span>
+                <button type="button" class="btn-remove-file" onclick="event.stopPropagation(); removeFile('fileSertifikat')">&times;</button>
+              </div>
+            </div>
+            <input type="hidden" id="base64Sertifikat" name="base64Sertifikat" />
+            <input type="hidden" id="fileSertifikatNama" name="fileSertifikatNama" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== E. PERNYATAAN & SUBMIT ===== -->
+      <div class="form-card">
+        <div class="submit-section">
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="pernyataan" required />
+            <label class="form-check-label" for="pernyataan">
+              <strong>Saya menyatakan bahwa data yang saya isi adalah benar dan dapat dipertanggungjawabkan.</strong>
+              <span class="text-danger">*</span>
+            </label>
+            <div class="invalid-feedback">Anda harus menyetujui pernyataan ini.</div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btnSubmit">
+            <i class="bi bi-send-fill"></i> Kirim Data
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- ============ SPINNER OVERLAY ============ -->
+  <div class="spinner-overlay" id="spinnerOverlay">
+    <div class="spinner-box">
+      <div class="spinner-grow" role="status"></div>
+      <p>Mengirim data...</p>
+      <small>Mohon jangan tutup halaman ini.</small>
+    </div>
+  </div>
+
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    (function() {
+      'use strict';
+
+      // =====================================================
+      //   KONFIGURASI — GANTI URL DI BAWAH INI
+      // =====================================================
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzacxpw7Wi9dgsjOozTOLrU7O7QAMbXQ4FuWGQ2aujmxhE-Bw3kEQRdJFSRbo2fHI-n/exec';
+      // =====================================================
+
+      // --- ELEMEN ---
+      const form          = document.getElementById('pendataanForm');
+      const btnSubmit     = document.getElementById('btnSubmit');
+      const spinnerOverlay = document.getElementById('spinnerOverlay');
+      const pernyataan    = document.getElementById('pernyataan');
+
+      // Radio group custom validation
+      const radioGroups = [
+        { name: 'jenisKelamin', feedback: document.querySelector('[name="jenisKelamin"]').closest('.col-md-6').querySelector('.invalid-feedback') },
+        { name: 'jenjang',      feedback: document.querySelector('[name="jenjang"]').closest('.col-md-6').querySelector('.invalid-feedback') },
+        { name: 'jenisJabatan', feedback: document.querySelector('[name="jenisJabatan"]').closest('.col-12').querySelector('.invalid-feedback') },
+        { name: 'masaJabatan',  feedback: document.querySelector('[name="masaJabatan"]').closest('.col-md-6').querySelector('.invalid-feedback') },
+      ];
+
+      // File required untuk SK Kepala Sekolah Terakhir
+      const fileSkTerakhir = document.getElementById('fileSkTerakhir');
+
+      // =====================================================
+      //   FUNGSI FILE → BASE64
+      // =====================================================
+      /**
+       * Konversi file ke Base64. Dipanggil dari event listener di setiap input[type=file].
+       */
+      function handleFileSelect(inputEl) {
+        const wrapper   = inputEl.closest('.file-upload-wrapper');
+        const targetId  = inputEl.dataset.target;      // hidden input untuk base64
+        const nameId    = inputEl.dataset.name;         // hidden input untuk nama file
+        const placeholder = wrapper.querySelector('.upload-placeholder');
+        const fileInfo  = wrapper.querySelector('.file-info');
+        const fileName  = fileInfo.querySelector('.file-name');
+        const fileSize  = fileInfo.querySelector('.file-size');
+
+        const file = inputEl.files[0];
+
+        // Reset
+        document.getElementById(targetId).value = '';
+        document.getElementById(nameId).value   = '';
+
+        if (!file) {
+          placeholder.style.display = 'flex';
+          fileInfo.classList.remove('show');
+          wrapper.classList.remove('has-file');
+          // Required file: tandai invalid
+          if (inputEl.required) inputEl.setCustomValidity('File SK Kepala Sekolah Terakhir wajib diunggah.');
+          return;
+        }
+
+        // Validasi ukuran (2 MB)
+        if (file.size > 2 * 1024 * 1024) {
+          Swal.fire({
+            icon: 'error',
+            title: 'File Terlalu Besar',
+            text: `"${file.name}" berukuran ${(file.size / 1024 / 1024).toFixed(1)} MB. Maksimal 2 MB.`,
+          });
+          inputEl.value = '';
+          placeholder.style.display = 'flex';
+          fileInfo.classList.remove('show');
+          wrapper.classList.remove('has-file');
+          return;
+        }
+
+        // Konversi ke Base64
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const base64 = e.target.result;  // data:application/pdf;base64,....
+          document.getElementById(targetId).value = base64;
+          document.getElementById(nameId).value   = file.name;
+
+          // Tampilkan info file
+          placeholder.style.display = 'none';
+          fileName.textContent = file.name;
+          fileSize.textContent = formatFileSize(file.size);
+          fileInfo.classList.add('show');
+          wrapper.classList.add('has-file');
+
+          // Reset custom validity untuk required
+          if (inputEl.required) inputEl.setCustomValidity('');
+        };
+        reader.onerror = function() {
+          Swal.fire({
+            icon: 'error',
+            title: 'Gagal Membaca File',
+            text: `Tidak dapat membaca file "${file.name}". Coba lagi.`,
+          });
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /** Hapus file dari input */
+      window.removeFile = function(inputId) {
+        const inputEl    = document.getElementById(inputId);
+        const wrapper    = inputEl.closest('.file-upload-wrapper');
+        const targetId   = inputEl.dataset.target;
+        const nameId     = inputEl.dataset.name;
+        const placeholder = wrapper.querySelector('.upload-placeholder');
+        const fileInfo   = wrapper.querySelector('.file-info');
+
+        inputEl.value = '';
+        document.getElementById(targetId).value = '';
+        document.getElementById(nameId).value   = '';
+
+        placeholder.style.display = 'flex';
+        fileInfo.classList.remove('show');
+        wrapper.classList.remove('has-file');
+
+        if (inputEl.required) inputEl.setCustomValidity('File SK Kepala Sekolah Terakhir wajib diunggah.');
+      };
+
+      /** Format ukuran file */
+      function formatFileSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1048576).toFixed(1) + ' MB';
+      }
+
+      // --- Pasang event listener ke semua input file ---
+      document.querySelectorAll('input[type="file"]').forEach(function(el) {
+        el.addEventListener('change', function() { handleFileSelect(this); });
+      });
+
+      // Set custom validity awal untuk SK Terakhir yang required
+      fileSkTerakhir.setCustomValidity('File SK Kepala Sekolah Terakhir wajib diunggah.');
+
+      // =====================================================
+      //   VALIDASI RADIO GROUP BOOTSTRAP
+      // =====================================================
+      function validateRadioGroup(name) {
+        const radios = document.querySelectorAll(`input[name="${name}"]`);
+        let checked  = false;
+        radios.forEach(r => { if (r.checked) checked = true; });
+        radios.forEach(r => r.setCustomValidity(checked ? '' : 'Pilih salah satu.'));
+        return checked;
+      }
+
+      radioGroups.forEach(function(g) {
+        const radios = document.querySelectorAll(`input[name="${g.name}"]`);
+        radios.forEach(function(r) {
+          r.addEventListener('change', function() {
+            validateRadioGroup(g.name);
+            // Sembunyikan feedback visual
+            g.feedback.style.display = 'none';
+          });
+        });
+      });
+
+      // =====================================================
+      //   SUBMIT
+      // =====================================================
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // 1. Validasi semua radio groups
+        let radioValid = true;
+        radioGroups.forEach(function(g) {
+          const ok = validateRadioGroup(g.name);
+          if (!ok) {
+            g.feedback.style.display = 'block';
+            radioValid = false;
+          } else {
+            g.feedback.style.display = 'none';
+          }
+        });
+
+        // 2. Validasi Bootstrap native
+        const bsValid = form.checkValidity();
+
+        if (!radioValid || !bsValid) {
+          form.classList.add('was-validated');
+          // Scroll ke error pertama
+          const firstError = form.querySelector(':invalid');
+          if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        // 3. Kumpulkan data
+        const formData = new FormData(form);
+        const payload  = {};
+
+        formData.forEach(function(value, key) {
+          // Handle multiple values (tidak ada di form ini, tapi amankan)
+          if (payload.hasOwnProperty(key)) {
+            if (!Array.isArray(payload[key])) payload[key] = [payload[key]];
+            payload[key].push(value);
+          } else {
+            payload[key] = value;
+          }
+        });
+
+        // Tambahkan timestamp
+        payload.timestamp = new Date().toISOString();
+        payload.status    = 'Terkirim';
+
+        // Debug: log payload di console (hidden fields sudah termasuk base64 string)
+        console.log('Payload keys:', Object.keys(payload));
+
+        // 4. Kirim
+        btnSubmit.disabled = true;
+        spinnerOverlay.classList.add('active');
+
+        try {
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',   // diperlukan karena Google Apps Script tidak mendukung CORS
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          // Karena mode 'no-cors', response tidak bisa dibaca — anggap sukses jika tidak throw
+          Swal.fire({
+            icon: 'success',
+            title: 'Data Berhasil Dikirim!',
+            html: `
+              Terima kasih, data Anda telah tercatat.<br />
+              <small class="text-muted">Mohon tunggu konfirmasi lebih lanjut dari Dinas Pendidikan.</small>
+            `,
+            confirmButtonColor: '#0d6efd',
+            confirmButtonText: '<i class="bi bi-check-lg"></i> Selesai',
+          }).then(function() {
+            form.reset();
+            form.classList.remove('was-validated');
+
+            // Reset radio validation
+            radioGroups.forEach(function(g) {
+              g.feedback.style.display = 'none';
+            });
+
+            // Reset semua file upload
+            document.querySelectorAll('input[type="file"]').forEach(function(el) {
+              const wrapper    = el.closest('.file-upload-wrapper');
+              const placeholder = wrapper.querySelector('.upload-placeholder');
+              const fileInfo   = wrapper.querySelector('.file-info');
+              const targetId   = el.dataset.target;
+              const nameId     = el.dataset.name;
+
+              el.value = '';
+              document.getElementById(targetId).value = '';
+              document.getElementById(nameId).value   = '';
+              placeholder.style.display = 'flex';
+              fileInfo.classList.remove('show');
+              wrapper.classList.remove('has-file');
+            });
+            fileSkTerakhir.setCustomValidity('File SK Kepala Sekolah Terakhir wajib diunggah.');
+
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+
+        } catch (err) {
+          console.error('Submit error:', err);
+          Swal.fire({
+            icon: 'error',
+            title: 'Gagal Mengirim Data',
+            html: `
+              Terjadi kesalahan koneksi. Silakan coba lagi.<br />
+              <small class="text-muted">${err.message}</small>
+            `,
+            confirmButtonColor: '#dc3545',
+            confirmButtonText: 'Coba Lagi',
+          });
+        } finally {
+          btnSubmit.disabled = false;
+          spinnerOverlay.classList.remove('active');
+        }
+      });
+
+      // Reset custom validity pada checkbox pernyataan
+      pernyataan.addEventListener('change', function() {
+        this.setCustomValidity(this.checked ? '' : 'Anda harus menyetujui pernyataan ini.');
+      });
+      pernyataan.setCustomValidity('Anda harus menyetujui pernyataan ini.');
+
+    })();
+  </script>
+</body>
+</html>
